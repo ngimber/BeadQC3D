@@ -12,7 +12,9 @@ BeadQC3D detects fluorescent sub-resolution beads in 3D stacks and measures the 
 
 - Automated 3D bead detection and localization
 - Independent Gaussian fits in X, Y and Z
-- FWHM, R² and bead-intensity measurements
+- FWHM and R² quality measurements
+- Peak and background-corrected integrated bead intensities
+- Batch processing with reproducibility logs and reusable settings
 
 ## Requirements
 
@@ -23,37 +25,81 @@ BeadQC3D detects fluorescent sub-resolution beads in 3D stacks and measures the 
 
 Open `BeadQC3D.py` in **Fiji**, and run it.
 
-Choose batch mode if required. 
+Choose batch mode if required.
 
 | Parameter | Purpose |
 |---|---|
 | Threshold multiplier | Controls bead-detection sensitivity |
 | Z patch / Refine XY/Z | Controls initial 3D localization and local peak refinement |
-| Profile XY/Z / Average XY/Z | Defines the profiles used for Gaussian fitting |
+| Profile XY/Z | Defines the half-width of the X/Y/Z profiles used for Gaussian fitting |
+| Averaging thickness XY/Z | Total number of pixels/slices averaged perpendicular to the fitted profile axis; `3` means center ±1 |
 | Minimum R² | Minimum accepted Gaussian-fit quality in X, Y and Z |
 | Min bead distance | Optional exclusion of nearby beads; `0` disables it |
 | Saturation | Saturation cutoff; `0` selects the image bit-depth maximum |
-| ROI XY/Z | 3D region used for bead-intensity measurement |
+| ROI XY/Z | Half-width of the 3D cuboidal region used for bead-intensity measurement |
 
 ## Measurement
 
-Candidate beads are detected in an XY maximum-intensity projection using a cubic B-spline wavelet approach. The detection threshold is estimated from the central 90% of the image to reduce sensitivity to image borders artifacts. Each candidate is localized in Z and refined in the original 3D stack.
+Candidate beads are detected in an XY maximum-intensity projection using a cubic B-spline wavelet approach. The detection threshold is estimated from the central 90% of the image to reduce sensitivity to image border artifacts. Each candidate is localized in Z and refined in the original 3D stack to the brightest nearby voxel.
 
-X, Y and Z profiles are fitted independently with ImageJ's Gaussian fitter. 
+X, Y and Z intensity profiles are then extracted around the refined bead position and fitted independently with ImageJ's Gaussian fitter. The fitted centers provide subpixel/subslice PSF positions, while the Gaussian widths are converted to FWHM.
 
 The resulting X/Y/Z FWHM values are practical experimental PSF-width / resolution-QC metrics. They are **not equivalent to theoretical Abbe or Rayleigh resolution limits**.
 
+Bead intensity is measured separately in a 3D cuboidal ROI centered on the refined bead position. With the default ROI values (`XY = 6`, `Z = 10`), the nominal ROI is **13 × 13 × 21 voxels**. The script records the raw integrated intensity and a background-corrected value using the third-darkest voxel in the ROI as the local background estimate:
+
+`corrected intensity = raw sum - background × number of voxels`
+
 ## Output
 
-Results are written to a `results` folder next to the source data:
+Results are written to a `results` folder next to the source data.
 
-- `*_bead_measurements.csv` — accepted beads and measurements
-- `*_bead_exclusions.csv` — rejected candidates and QC reason
-- `*_beads_MAX_labeled.tif` — accepted and excluded detections colorcoded
-- `*_fit_QC.tif` — X/Y/Z profiles and Gaussian fits
-- `*_settings.txt` — reusable analysis settings
-- `*_run.log` — run parameters, threshold, bead counts and QC summary
-- `batch_summary.csv` — overview of batch analyses
+### `*_bead_measurements.csv`
+
+Contains one row for every **accepted bead**, including:
+
+- refined peak position in X, Y and Z
+- fitted Gaussian center in X, Y and Z
+- FWHM in X, Y and Z
+- R² of each Gaussian fit
+- fitted baseline for each axis
+- refined peak intensity
+- maximum intensity within the 3D intensity ROI
+- third-darkest ROI voxel used as background estimate
+- number of voxels in the intensity ROI
+- raw integrated bead intensity
+- background-corrected integrated bead intensity
+- nearest accepted-bead distance
+- XY and Z wavelet responses and the applied detection threshold
+
+### `*_bead_exclusions.csv`
+
+Contains rejected candidates and the corresponding QC reason, such as:
+
+- image edge
+- saturation
+- invalid Gaussian fit
+- R² below the required threshold
+- bead too close to a better valid candidate
+
+Relevant diagnostic values are included where applicable.
+
+### `*_beads_MAX_labeled.tif`
+
+Labeled XY maximum-intensity projection for visual QC:
+
+- accepted beads: circle plus bead ID and X/Y/Z FWHM
+- excluded candidates: red circle without label
+
+### `*_fit_QC.tif`
+
+One QC image per accepted bead showing the measured X, Y and Z intensity profiles together with their Gaussian fits and the resulting FWHM and R² values.
+
+### Reproducibility files
+
+- `*_settings.txt` — reusable analysis and output settings
+- `*_run.log` — image calibration, threshold calculation, candidate counts, accepted/excluded counts, exclusion reasons, parameters and output paths
+- `batch_summary.csv` — overview of all images/series/channels processed in batch mode, including candidate and QC counts
 
 ## References
 

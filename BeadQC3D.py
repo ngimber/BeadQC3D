@@ -71,8 +71,8 @@ PSF fitting and quality control
 
 11. X, Y and Z profiles are fitted independently with ImageJ's Gaussian
     curve fitter. Profiles are averaged only perpendicular to the fitted
-    axis. The XY/Z averaging settings are radii: radius 1 spans 3
-    pixels/slices total (center +/-1).
+    axis. The GUI specifies the total averaging thickness. A thickness of
+    3 spans the center plus one neighbouring pixel/slice on each side.
 
     ImageJ Gaussian model:
 
@@ -244,13 +244,13 @@ def get_settings():
             'Radius 10 gives up to 21 Z samples.'
         ),
         'avg_xy': (
-            'Averaging radius in XY, perpendicular to the fitted profile axis. '
+            'Total averaging thickness in XY, perpendicular to the fitted profile axis. '
             'It reduces sensitivity to the exact center voxel.\n\n'
-            '0 = 1 pixel, 1 = 3 pixels, 2 = 5 pixels total where applicable.'
+            'Use an odd value: 1 = center only, 3 = center +/-1, 5 = center +/-2.'
         ),
         'avg_z': (
-            'Averaging radius in Z used when building the X and Y profiles.\n\n'
-            '0 = 1 slice, 1 = 3 slices, 2 = 5 slices total.'
+            'Total averaging thickness in Z used when building the X and Y profiles.\n\n'
+            'Use an odd value: 1 = center only, 3 = center +/-1, 5 = center +/-2.'
         ),
         'min_r2': (
             'Minimum Gaussian fit R-squared required independently for X, Y and Z. '
@@ -381,8 +381,8 @@ def get_settings():
     add_header(detection_panel, 'PROFILE FITTING')
     profile_xy_field = add_field(detection_panel, 'Profile XY [px]', 6, help_text['profile_xy'])
     profile_z_field = add_field(detection_panel, 'Profile Z [slices]', 10, help_text['profile_z'])
-    avg_xy_field = add_field(detection_panel, 'Averaging radius XY [px]', 1, help_text['avg_xy'])
-    avg_z_field = add_field(detection_panel, 'Averaging radius Z [slices]', 1, help_text['avg_z'])
+    avg_xy_field = add_field(detection_panel, 'Averaging thickness XY [px]', 3, help_text['avg_xy'])
+    avg_z_field = add_field(detection_panel, 'Averaging thickness Z [slices]', 3, help_text['avg_z'])
     min_r2_field = add_field(detection_panel, 'Minimum R2', 0.9, help_text['min_r2'])
 
     add_header(qc_panel, 'BEAD QC')
@@ -429,6 +429,17 @@ def get_settings():
 
     def read_int(control, name):
         return int(round(read_float(control, name)))
+
+    def read_averaging_radius(control, name):
+        thickness = read_int(control, name)
+        if thickness < 1 or thickness % 2 == 0:
+            IJ.error(
+                '3D Bead PSF',
+                name + ' must be a positive odd number (1, 3, 5, ...).'
+            )
+            raise ValueError(name)
+        return (thickness - 1) // 2
+
     settings = {}
     settings['input_mode'] = gd.getNextChoice()
     settings['batch_folder'] = gd.getNextString()
@@ -443,8 +454,8 @@ def get_settings():
     settings['refine_radius_z'] = max(0, read_int(refine_z_field, 'Refinement radius Z'))
     settings['profile_radius_xy'] = max(1, read_int(profile_xy_field, 'Profile radius XY'))
     settings['profile_radius_z'] = max(1, read_int(profile_z_field, 'Profile radius Z'))
-    settings['profile_avg_radius_xy'] = max(0, read_int(avg_xy_field, 'Profile averaging radius XY'))
-    settings['profile_avg_radius_z'] = max(0, read_int(avg_z_field, 'Profile averaging radius Z'))
+    settings['profile_avg_radius_xy'] = read_averaging_radius(avg_xy_field, 'Averaging thickness XY')
+    settings['profile_avg_radius_z'] = read_averaging_radius(avg_z_field, 'Averaging thickness Z')
     settings['min_r2'] = read_float(min_r2_field, 'Minimum R2')
     settings['min_bead_distance_um'] = max(0.0, read_float(min_distance_field, 'Minimum bead distance'))
     saturation = read_float(saturation_field, 'Saturation')
@@ -857,7 +868,8 @@ def refine_peak(z_slices, x0, y0, z0, width, height, depth):
 # X / Y / Z PROFILE EXTRACTION
 # =============================================================================
 # Each profile varies along one axis and averages only perpendicular to it.
-# Averaging parameters are radii: 0 = center only, 1 = center +/-1 (3 total).
+# The GUI uses total averaging thickness; it is converted to the existing
+# internal radius before profile extraction (3 -> radius 1, 5 -> radius 2).
 
 def x_profile(z_slices, x, y, z, width, height, depth):
     radius = CFG['profile_radius_xy']

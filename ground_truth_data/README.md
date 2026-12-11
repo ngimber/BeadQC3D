@@ -11,6 +11,6 @@ The measured X/Y/Z FWHM values can be compared directly with the ground-truth va
 
 Example Gaussian fit QC for synthetic beads with **200 nm XY / 600 nm Z FWHM**:
 
-<img src="ground_truth_data/results/preview/Plot.PNG"
+<img src="results/preview/Plot.PNG"
      alt="BeadQC3D Gaussian fit QC"
      width="600">

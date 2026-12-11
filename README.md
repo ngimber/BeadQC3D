@@ -125,6 +125,10 @@ The XY candidate detector adapts the undecimated cubic B-spline wavelet detectio
 
 Ovesný M, Křížek P, Borkovec J, Švindrych Z, Hagen GM. **ThunderSTORM: a comprehensive ImageJ plug-in for PALM and STORM data analysis and super-resolution imaging.** *Bioinformatics.* 2014;30:2389–2390. https://doi.org/10.1093/bioinformatics/btu202
 
+Related bead-based PSF-QC concepts are described in:
+
+Faklaris O, Bancel-Vallée L, Dauphin A, et al. **Quality assessment in light microscopy for routine use through simple tools and robust metrics.** *Journal of Cell Biology.* 2022;221(11):e202107093. https://doi.org/10.1083/jcb.202107093
+
 Fiji/ImageJ:
 
 Schindelin J, et al. **Fiji: an open-source platform for biological-image analysis.** *Nature Methods.* 2012;9:676–682. https://doi.org/10.1038/nmeth.2019

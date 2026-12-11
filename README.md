@@ -103,7 +103,7 @@ One QC image per accepted bead showing the measured X, Y and Z intensity profile
 
 ## Validation example
 
-Synthetic beads with **200 nm XY / 600 nm Z FWHM**.
+Synthetic beads simulation with **200 nm XY / 600 nm Z FWHM**.
 
 <a href="ground_truth_data/results/preview/Beads_trueFWHM_XY_200nm_Z_600nm_beads_MAX_labeled.png">
   <img src="ground_truth_data/results/preview/Beads_trueFWHM_XY_200nm_Z_600nm_beads_MAX_labeled.png"

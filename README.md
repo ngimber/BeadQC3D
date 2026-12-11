@@ -111,7 +111,7 @@ Synthetic beads simulation with **200 nm XY / 600 nm Z FWHM**.
        width="350">
 </a>
 
-
+<br>
 
 Example Gaussian fit QC for synthetic beads with **200 nm XY / 600 nm Z FWHM**:
 

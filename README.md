@@ -101,6 +101,16 @@ One QC image per accepted bead showing the measured X, Y and Z intensity profile
 - `*_run.log` — image calibration, threshold calculation, candidate counts, accepted/excluded counts, exclusion reasons, parameters and output paths
 - `batch_summary.csv` — overview of all images/series/channels processed in batch mode, including candidate and QC counts
 
+## Validation example
+
+Synthetic beads with **200 nm XY / 600 nm Z FWHM**.
+
+<a href="ground_truth_data/results/preview/Beads_trueFWHM_XY_200nm_Z_600nm_beads_MAX_labeled.png">
+  <img src="ground_truth_data/results/preview/Beads_trueFWHM_XY_200nm_Z_600nm_beads_MAX_labeled.png"
+       alt="Synthetic bead validation"
+       width="350">
+</a>
+
 ## References
 
 The XY candidate detector adapts the undecimated cubic B-spline wavelet detection concept described in:

@@ -111,7 +111,7 @@ BeadQC3D was validated using simulated 3D Gaussian bead stacks with defined grou
        width="350">
 </a>
 
-<br>
+<br><br>
 
 Corresponding Gaussian profile fits and measured FWHM values for an individual bead:
 

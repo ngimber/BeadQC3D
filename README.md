@@ -111,6 +111,12 @@ Synthetic beads simulation with **200 nm XY / 600 nm Z FWHM**.
        width="350">
 </a>
 
+Example Gaussian fit QC for synthetic beads with **200 nm XY / 600 nm Z FWHM**:
+
+<img src="ground_truth_data/results/preview/Plot.PNG"
+     alt="BeadQC3D Gaussian fit QC"
+     width="600">
+     
 ## References
 
 The XY candidate detector adapts the undecimated cubic B-spline wavelet detection concept described in:

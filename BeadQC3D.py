@@ -1610,6 +1610,8 @@ def process_series(imp, source_name, source_directory, base_name, series_number,
         os.makedirs(result_directory)
     if CFG['split_channels'] and n_channels > 1:
         split_images = ChannelSplitter.split(imp)
+        if batch_mode:
+    		imp.flush()
         for channel_index in range(len(split_images)):
             channel_number = channel_index + 1
             channel_imp = split_images[channel_index]

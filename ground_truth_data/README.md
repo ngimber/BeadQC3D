@@ -10,4 +10,6 @@ The measured X/Y/Z FWHM values can be compared directly with the ground-truth va
 
 Example: synthetic beads with **200 nm XY / 600 nm Z FWHM**:
 
-![Labeled MAX projection](ground_truth_data/results/preview/Beads_trueFWHM_XY_200nm_Z_600nm_beads_MAX_labeled.png)
+Example: synthetic beads with **200 nm XY / 600 nm Z FWHM**.
+
+![Synthetic bead validation – 200 nm XY / 600 nm Z](ground_truth_data/results/preview/Beads_trueFWHM_XY_200nm_Z_600nm_beads_MAX_labeled.png)

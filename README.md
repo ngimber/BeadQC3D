@@ -11,7 +11,7 @@ BeadQC3D is a Fiji/ImageJ Jython tool for automated detection of fluorescent sub
 ## Features
 
 - 3D fluorescent bead detection from an XY maximum-intensity projection
-- Undecimated cubic B-spline wavelet detection inspired by ThunderSTORM
+- Undecimated cubic B-spline wavelet bead detection
 - Automatic XYZ localization and local 3D peak refinement
 - Independent Gaussian fitting of X, Y and Z intensity profiles
 - FWHM-based PSF/resolution measurements in all three dimensions
@@ -38,7 +38,6 @@ BeadQC3D is a Fiji/ImageJ Jython tool for automated detection of fluorescent sub
 - Fiji's Jython/Python scripting support
 - Bio-Formats (normally included with Fiji)
 
-No ThunderSTORM or MetroloJ_QC installation is required. BeadQC3D is an independent implementation and does not call either package directly.
 
 ---
 
@@ -293,7 +292,7 @@ Batch-level overview across processed files/series/channels.
 
 BeadQC3D reports the experimental PSF width measured from fluorescent beads. The X/Y/Z FWHM values are useful for monitoring microscope performance and changes in effective resolution over time.
 
-For optical resolution QC, use fluorescent beads sufficiently smaller than the expected PSF, acquire well-sampled 3D stacks, avoid saturation, and aim for good signal-to-background ratio. The MetroloJ_QC study emphasizes that bead PSF measurements depend on acquisition quality and recommends routine PSF monitoring as part of microscope QC.
+For optical resolution QC, use fluorescent beads sufficiently smaller than the expected PSF, acquire well-sampled 3D stacks, avoid saturation, and aim for good signal-to-background ratio.
 
 Measured FWHM should not automatically be interpreted as a theoretical diffraction limit. Comparison with expected theoretical values depends on imaging modality, wavelength, numerical aperture, refractive index, sampling, bead size and acquisition conditions.
 
@@ -309,46 +308,39 @@ For longitudinal QC, keep acquisition conditions as constant as possible and com
 
 ## References
 
-### PSF and microscope quality control
-
-Faklaris O, et al. **Quality assessment in light microscopy for routine use through simple tools and robust metrics.** *Journal of Cell Biology.* 2022;221(11):e202107093.  
-https://doi.org/10.1083/jcb.202107093
-
-This work describes the MetroloJ_QC framework and bead-based PSF/FWHM measurements for routine microscope quality control. BeadQC3D adopts related QC concepts but is an independent implementation.
-
-### Wavelet-based spot detection inspiration
+### Wavelet bead detection
 
 Ovesný M, Křížek P, Borkovec J, Švindrych Z, Hagen GM. **ThunderSTORM: a comprehensive ImageJ plug-in for PALM and STORM data analysis and super-resolution imaging.** *Bioinformatics.* 2014;30(16):2389-2390.  
 https://doi.org/10.1093/bioinformatics/btu202
 
-BeadQC3D uses an independent cubic B-spline wavelet implementation inspired by the detection strategy used in ThunderSTORM. It does not call ThunderSTORM directly.
+BeadQC3D adapts the **undecimated cubic B-spline wavelet spot-detection concept** described for ThunderSTORM for its XY bead-candidate detection. The Jython implementation in BeadQC3D is separate and does not use ThunderSTORM classes or source code.
 
-### Fiji
+### Bead-based microscope QC
+
+Faklaris O, et al. **Quality assessment in light microscopy for routine use through simple tools and robust metrics.** *Journal of Cell Biology.* 2022;221(11):e202107093.  
+https://doi.org/10.1083/jcb.202107093
+
+
+### Fiji / ImageJ
 
 Schindelin J, et al. **Fiji: an open-source platform for biological-image analysis.** *Nature Methods.* 2012;9:676-682.  
 https://doi.org/10.1038/nmeth.2019
+
+BeadQC3D runs as a Fiji/ImageJ Jython script and directly uses ImageJ APIs, including `ij.measure.CurveFitter.GAUSSIAN` for the X/Y/Z Gaussian fits. Its Gaussian model is:
+
+```text
+y = a + (b-a) * exp(-(x-c)^2 / (2*d^2))
+```
+
+with `d` used as the fitted Gaussian standard deviation for FWHM conversion.  
+ImageJ CurveFitter source: https://imagej.net/ij/developer/source/ij/measure/CurveFitter.java.html
 
 ### Bio-Formats
 
 Linkert M, et al. **Metadata matters: access to image data in the real world.** *Journal of Cell Biology.* 2010;189(5):777-782.  
 https://doi.org/10.1083/jcb.201004104
 
-### ImageJ Gaussian fitting
-
-BeadQC3D uses ImageJ's `ij.measure.CurveFitter.GAUSSIAN`, whose model is:
-
-```text
-y = a + (b-a) * exp(-(x-c)^2 / (2*d^2))
-```
-
-with `d` representing the Gaussian width/standard deviation used for FWHM conversion.  
-ImageJ CurveFitter source: https://imagej.net/ij/developer/source/ij/measure/CurveFitter.java.html
-
----
-
-## Independence from referenced tools
-
-BeadQC3D does **not** embed, invoke or depend on ThunderSTORM or MetroloJ_QC code. The references above document scientific and algorithmic concepts that informed the workflow.
+Bio-Formats is a runtime dependency used to open supported microscopy file formats and Bio-Formats series.
 
 ---
 

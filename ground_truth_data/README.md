@@ -7,3 +7,5 @@ Synthetic validation of BeadQC3D using 3D Gaussian bead stacks with known FWHM v
 - `measurements/` — BeadQC3D CSV output obtained from the synthetic stacks.
 
 The measured X/Y/Z FWHM values can be compared directly with the ground-truth values encoded in the stack filenames.
+
+Example: synthetic beads with **200 nm XY / 600 nm Z FWHM** — [view labeled MAX projection](ground_truth_data/results/preview/Beads_trueFWHM_XY_200nm_Z_600nm_beads_MAX_labeled.png).

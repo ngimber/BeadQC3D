@@ -103,21 +103,18 @@ One QC image per accepted bead showing the measured X, Y and Z intensity profile
 
 ## Validation example
 
-Synthetic beads simulation with **200 nm XY / 600 nm Z FWHM**.
+BeadQC3D was validated using simulated 3D Gaussian bead stacks with defined ground-truth PSF widths. The example below shows beads simulated with **200 nm XY / 600 nm Z FWHM**.
 
-<a href="ground_truth_data/results/preview/Beads_trueFWHM_XY_200nm_Z_600nm_beads_MAX_labeled.png">
-  <img src="ground_truth_data/results/preview/Beads_trueFWHM_XY_200nm_Z_600nm_beads_MAX_labeled.png"
-       alt="Synthetic bead validation"
-       width="350">
-</a>
+\<a href="ground_truth_data/results/preview/Beads_trueFWHM_XY_200nm_Z_600nm_beads_MAX_labeled.png">   \<img src="ground_truth_data/results/preview/Beads_trueFWHM_XY_200nm_Z_600nm_beads_MAX_labeled.png"        alt="Synthetic bead validation"        width="350"> \</a>
 
-<br>
+\<br>
 
-Example Gaussian fit QC for synthetic beads with **200 nm XY / 600 nm Z FWHM**:
+Corresponding Gaussian profile fits and measured FWHM values for an individual bead:
 
-<img src="ground_truth_data/results/preview/Plot.PNG"
-     alt="BeadQC3D Gaussian fit QC"
-     width="600">
+\<img src="ground_truth_data/results/preview/Plot.PNG"
+&#x20; alt="BeadQC3D Gaussian fit QC"
+&#x20; width="600">
+
      
 ## References
 
